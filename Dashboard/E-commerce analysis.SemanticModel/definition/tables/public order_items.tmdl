@@ -1,0 +1,86 @@
+table 'public order_items'
+	lineageTag: eaca9103-891a-410b-8411-b86d532a49bb
+
+	measure 'Total Revenue' = SUM('public order_items'[price])
+		lineageTag: e02cd28b-d3b4-402f-ab21-208b1fb6884c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_id
+		dataType: string
+		lineageTag: 8bba4205-93f9-4882-95b8-24ed48527e40
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 65619db5-36d9-4b9a-bade-0edc26038125
+		summarizeBy: sum
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 73321888-b22c-4ee4-a1f8-53d00db65666
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: a3842e95-b101-4453-8372-f98a8747b946
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_limit_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 41f2a872-a4ca-4d2e-a1e8-d3e48edd6fac
+		summarizeBy: none
+		sourceColumn: shipping_limit_date
+
+		variation Variation
+			isDefault
+			relationship: f3b14d47-dc92-4d6f-ad6a-4ee97ccb2dd2
+			defaultHierarchy: LocalDateTable_2ecbce75-89d1-48de-8b53-5c9d10c58939.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: double
+		lineageTag: c1cfab68-8c89-443c-b7b5-63c896599fc5
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_value
+		dataType: double
+		lineageTag: 9f7ffff5-5d9a-4048-92bc-2589c4e7a9f4
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public order_items' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:5432", "ecommerce_analyst"),
+				  #"Navigation 1" = Source{[Schema = "public", Item = "order_items"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

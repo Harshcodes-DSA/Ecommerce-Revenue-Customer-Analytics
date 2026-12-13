@@ -1,0 +1,74 @@
+relationship f3b14d47-dc92-4d6f-ad6a-4ee97ccb2dd2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public order_items'.shipping_limit_date
+	toColumn: LocalDateTable_2ecbce75-89d1-48de-8b53-5c9d10c58939.Date
+
+relationship 5528f3db-a240-4fcf-a2e9-c8ffb3ebd253
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public order_reviews'.review_creation_date
+	toColumn: LocalDateTable_e41d7d8a-a706-4d2e-bf6e-24648dbb900d.Date
+
+relationship 8baf2600-a024-4324-8be4-56640601b4af
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public order_reviews'.review_answer_timestamp
+	toColumn: LocalDateTable_e097edbc-2d0a-4ec8-b567-db32c434289d.Date
+
+relationship c7a6ea88-130a-4bd6-b1e3-88fdb59e8724
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public orders'.order_purchase_timestamp
+	toColumn: LocalDateTable_edd690fe-00af-4d84-9771-63dde20d5f02.Date
+
+relationship 20c6f1c8-c5ea-4e6a-9ac7-6bde160a3b91
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public orders'.order_approved_at
+	toColumn: LocalDateTable_aaea08d8-48d1-496b-abce-05f8c8399521.Date
+
+relationship be5790f2-776e-4dfc-b441-dd71c4e039e4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public orders'.order_delivered_carrier_date
+	toColumn: LocalDateTable_0697d09c-ca65-4e87-a3c5-6e1d607ae1b2.Date
+
+relationship 45405b5b-4f02-4a17-ad10-986eba0e2966
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public orders'.order_delivered_customer_date
+	toColumn: LocalDateTable_3cbbb5f1-d5df-43f3-8d95-2c79ba0c9255.Date
+
+relationship 7abc9bf9-06a1-4ad7-99fe-911d6528c072
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public orders'.order_estimated_delivery_date
+	toColumn: LocalDateTable_7c0488dc-7285-49a6-be8e-fc30f8484b9e.Date
+
+relationship AutoDetected_bcb2c4b0-563e-4579-a176-879ea087cce0
+	fromColumn: 'public products'.product_category_name
+	toColumn: 'public category_translation'.product_category_name
+
+relationship AutoDetected_755c0ddb-f7ae-4041-a907-4683be14ba30
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'public orders'.customer_id
+	toColumn: 'public customers'.customer_id
+
+relationship AutoDetected_d062c83c-4c03-4a80-bfc6-08e769575a65
+	fromColumn: 'public order_items'.order_id
+	toColumn: 'public orders'.order_id
+
+relationship AutoDetected_fcb0e60b-a2aa-4792-ab1f-eec14da0fa55
+	fromColumn: 'public order_payments'.order_id
+	toColumn: 'public orders'.order_id
+
+relationship AutoDetected_0f92301a-60cc-4ee5-8552-80dde5042c35
+	fromColumn: 'public order_reviews'.order_id
+	toColumn: 'public orders'.order_id
+
+relationship AutoDetected_e7a56269-35c9-4791-9405-b12f12197d90
+	fromColumn: 'public order_items'.product_id
+	toColumn: 'public products'.product_id
+
+relationship AutoDetected_7009cd67-6e1b-48cb-9be6-6affa6097cf5
+	fromColumn: 'public order_items'.seller_id
+	toColumn: 'public sellers'.seller_id
+
+relationship Orders_PurchaseDate_Calendar
+	fromColumn: 'public orders'.order_purchase_date
+	toColumn: Calendar.Date
+

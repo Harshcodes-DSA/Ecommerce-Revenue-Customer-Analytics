@@ -1,0 +1,113 @@
+/// Dedicated date dimension covering the exact purchase date range of the dataset.
+table Calendar
+	lineageTag: 4974766d-e8c3-4271-b248-9cfcbeef8da3
+	dataCategory: Time
+
+	column Date
+		isUnique
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: db1f4675-5e33-4b32-bbfa-f5c028330b15
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Year
+		lineageTag: 0ca252cb-e65b-4dfb-b6f0-89e69e3e0b24
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+	column 'Month No'
+		lineageTag: dde71944-151b-45ca-98e6-3a0418725995
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month No]
+
+	column 'Month Name'
+		lineageTag: 26e7f8ac-9a81-4bb2-8101-b4d88cb2367d
+		isNameInferred
+		sourceColumn: [Month Name]
+		sortByColumn: 'Month No'
+
+	column 'Month Short'
+		lineageTag: 77c082ea-20f2-4260-8a31-2404dfbcb4ac
+		isNameInferred
+		sourceColumn: [Month Short]
+		sortByColumn: 'Month No'
+
+	column 'Quarter No'
+		lineageTag: 557eea61-96fe-4f5d-8933-93b088107b9d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter No]
+
+	column Quarter
+		lineageTag: 25ebc914-10ac-4fb5-8913-f18c76630b70
+		isNameInferred
+		sourceColumn: [Quarter]
+
+	column Year-Month
+		lineageTag: fa8db15d-2665-4bc6-b39f-1b69a69659c2
+		isNameInferred
+		sourceColumn: [Year-Month]
+		sortByColumn: 'Year-Month Sort'
+
+	column 'Year-Month Sort'
+		isHidden
+		lineageTag: 1b179c1e-1c98-464c-9fbf-410bc96fda8c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year-Month Sort]
+
+	column Year-Quarter
+		lineageTag: d7ad7615-0e4a-4c13-b0be-03dc3b2746d8
+		isNameInferred
+		sourceColumn: [Year-Quarter]
+
+	column 'Day of Week'
+		lineageTag: b73cdc38-1932-4d36-9332-f99967588b30
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day of Week]
+
+	column 'Day Name'
+		lineageTag: 24280c2a-6906-4995-8a58-f13a750b76b7
+		isNameInferred
+		sourceColumn: [Day Name]
+		sortByColumn: 'Day of Week'
+
+	column 'Is Weekend'
+		lineageTag: 5bc5d577-3416-4f96-98d8-4b38b390e275
+		isNameInferred
+		sourceColumn: [Is Weekend]
+
+	column 'Week No'
+		lineageTag: 882d7c1b-4694-48d9-aa16-c991ca53c0da
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Week No]
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				    CALENDAR(
+				        MIN('public orders'[order_purchase_date]),
+				        MAX('public orders'[order_purchase_date])
+				    ),
+				    "Year", YEAR([Date]),
+				    "Month No", MONTH([Date]),
+				    "Month Name", FORMAT([Date], "MMMM"),
+				    "Month Short", FORMAT([Date], "MMM"),
+				    "Quarter No", QUARTER([Date]),
+				    "Quarter", "Q" & QUARTER([Date]),
+				    "Year-Month", FORMAT([Date], "YYYY-MM"),
+				    "Year-Month Sort", YEAR([Date]) * 100 + MONTH([Date]),
+				    "Year-Quarter", FORMAT([Date], "YYYY") & " Q" & QUARTER([Date]),
+				    "Day of Week", WEEKDAY([Date], 2),
+				    "Day Name", FORMAT([Date], "DDDD"),
+				    "Is Weekend", WEEKDAY([Date], 2) >= 6,
+				    "Week No", WEEKNUM([Date])
+				)
+

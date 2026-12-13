@@ -1,0 +1,12 @@
+# Power BI local files
+**/.pbi/
+**/localSettings.json
+**/cache.abf
+
+# Backup files
+*.bak
+*.tmp
+
+# Credentials and environment files
+.env
+.env.*

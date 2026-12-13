@@ -1,0 +1,74 @@
+table 'public order_payments'
+	lineageTag: e36a96b2-4119-4b82-8e6c-8e24bc65ab4e
+
+	column order_id
+		dataType: string
+		lineageTag: b8a9ac01-f053-4917-b1cf-9f77e9bbe338
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_sequential
+		dataType: int64
+		formatString: 0
+		lineageTag: 52bb2f69-25bc-42c5-8d76-83796ad2160c
+		summarizeBy: sum
+		sourceColumn: payment_sequential
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_type
+		dataType: string
+		lineageTag: 0ce80c2a-b059-4df5-8f6a-046ac9ae1a71
+		summarizeBy: none
+		sourceColumn: payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_installments
+		dataType: int64
+		formatString: 0
+		lineageTag: e1ddba74-0dc1-4341-bf51-9334be1f495c
+		summarizeBy: sum
+		sourceColumn: payment_installments
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_value
+		dataType: double
+		lineageTag: 7466aea5-7e68-4789-b127-a4dfc6c8d1b4
+		summarizeBy: sum
+		sourceColumn: payment_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Payment Method' =
+			
+			SWITCH(
+			    'public order_payments'[payment_type],
+			    "credit_card", "Credit Card",
+			    "debit_card", "Debit Card",
+			    "boleto", "Boleto",
+			    "voucher", "Voucher",
+			    "not_defined", "Not Defined",
+			    "Unknown"
+			)
+		lineageTag: da891af4-fc07-4ba3-857a-ec12317eeea1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public order_payments' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:5432", "ecommerce_analyst"),
+				  #"Navigation 1" = Source{[Schema = "public", Item = "order_payments"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

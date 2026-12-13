@@ -1,0 +1,83 @@
+table 'public order_reviews'
+	lineageTag: 9c266848-714a-4c8e-afee-535b25099efa
+
+	column review_id
+		dataType: string
+		lineageTag: 39a7f4aa-790a-4c59-9cd1-c247a89cb457
+		summarizeBy: none
+		sourceColumn: review_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 6c770198-2ca9-40fb-bfc1-df0c64182bca
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: be6f54eb-a1e7-4cb1-ab5b-d1b4505fc4b7
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_comment_title
+		dataType: string
+		lineageTag: 8b6a8703-6a13-4a73-aac0-41757a0d790f
+		summarizeBy: none
+		sourceColumn: review_comment_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_comment_message
+		dataType: string
+		lineageTag: 7af98506-e523-4f64-996e-b35024d7c837
+		summarizeBy: none
+		sourceColumn: review_comment_message
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_creation_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4f897847-6a74-4fe8-a977-b5c795a2af58
+		summarizeBy: none
+		sourceColumn: review_creation_date
+
+		variation Variation
+			isDefault
+			relationship: 5528f3db-a240-4fcf-a2e9-c8ffb3ebd253
+			defaultHierarchy: LocalDateTable_e41d7d8a-a706-4d2e-bf6e-24648dbb900d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_answer_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ea647d89-8685-4441-a713-a476a3dd82ce
+		summarizeBy: none
+		sourceColumn: review_answer_timestamp
+
+		variation Variation
+			isDefault
+			relationship: 8baf2600-a024-4324-8be4-56640601b4af
+			defaultHierarchy: LocalDateTable_e097edbc-2d0a-4ec8-b567-db32c434289d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public order_reviews' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:5432", "ecommerce_analyst"),
+				  #"Navigation 1" = Source{[Schema = "public", Item = "order_reviews"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

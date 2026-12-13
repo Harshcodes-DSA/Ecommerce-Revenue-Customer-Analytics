@@ -1,0 +1,152 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1212.4384307006708,
+            "y": 451.31393547599566
+          },
+          "nodeIndex": "public category_translation",
+          "nodeLineageTag": "47d45d55-50c7-4876-8c4f-5e3331572336",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 382.67224133655429
+          },
+          "nodeIndex": "public customers",
+          "nodeLineageTag": "20892e0e-8dbe-4acc-b8d4-e53f2e056e01",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 629.51130274087086,
+            "y": 317.86555561463206
+          },
+          "nodeIndex": "public order_items",
+          "nodeLineageTag": "eaca9103-891a-410b-8411-b86d532a49bb",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 354.48058731079095,
+            "y": 621.71545445617767
+          },
+          "nodeIndex": "public order_payments",
+          "nodeLineageTag": "e36a96b2-4119-4b82-8e6c-8e24bc65ab4e",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50.068049825400294,
+            "y": -50
+          },
+          "nodeIndex": "public order_reviews",
+          "nodeLineageTag": "9c266848-714a-4c8e-afee-535b25099efa",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 339.94859046749048,
+            "y": 240.83876396646605
+          },
+          "nodeIndex": "public orders",
+          "nodeLineageTag": "f45aca7b-c53d-4229-a4c9-194ab7a07412",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 928.21119192692572,
+            "y": 318.95252470703952
+          },
+          "nodeIndex": "public products",
+          "nodeLineageTag": "a9721339-02e0-40fa-9a32-9e22fce941dd",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 702.27815400933991,
+            "y": 86.918317840881855
+          },
+          "nodeIndex": "public sellers",
+          "nodeLineageTag": "08a75a6e-47c1-480c-b865-ba8c490beb1e",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1446.4384307006708,
+            "y": 285.85772722808883
+          },
+          "nodeIndex": "Calendar",
+          "nodeLineageTag": "4974766d-e8c3-4271-b248-9cfcbeef8da3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1680.4384307006708,
+            "y": 335.85772722808883
+          },
+          "nodeIndex": "Key Measures",
+          "nodeLineageTag": "31f9240a-7fda-4caa-8eba-0925ad94814a",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 45.276655446517921,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

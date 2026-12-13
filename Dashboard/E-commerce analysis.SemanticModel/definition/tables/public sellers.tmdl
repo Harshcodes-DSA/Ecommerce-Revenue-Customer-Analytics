@@ -1,0 +1,63 @@
+table 'public sellers'
+	lineageTag: 08a75a6e-47c1-480c-b865-ba8c490beb1e
+
+	measure 'Duplicate Seller Labels' =
+			
+			DISTINCTCOUNT('public sellers'[seller_id]) -
+			DISTINCTCOUNT('public sellers'[Seller Name])
+		formatString: 0
+		lineageTag: a123c74b-531b-45ce-bcc5-0e7bb0d290e6
+
+	column seller_id
+		dataType: string
+		lineageTag: 562340ad-e3f4-43fd-b5f5-e1aa8a7b2b14
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_zip_code_prefix
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e522a77-9d7e-4b6e-914b-f5c5eff724ce
+		summarizeBy: none
+		sourceColumn: seller_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_city
+		dataType: string
+		lineageTag: eb4ee1e2-4812-4fc9-af5c-9f2191521789
+		summarizeBy: none
+		sourceColumn: seller_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_state
+		dataType: string
+		lineageTag: d873b1c8-be63-408f-be10-148d607e0276
+		summarizeBy: none
+		sourceColumn: seller_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Seller Name' =
+			
+			"Seller " &
+			UPPER(LEFT('public sellers'[seller_id], 8))
+		lineageTag: 4af6b412-4382-40e7-b9f5-ac5fc27d7c72
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public sellers' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:5432", "ecommerce_analyst"),
+				  #"Navigation 1" = Source{[Schema = "public", Item = "sellers"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

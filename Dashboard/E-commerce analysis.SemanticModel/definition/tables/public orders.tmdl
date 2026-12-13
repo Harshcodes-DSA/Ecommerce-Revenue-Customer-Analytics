@@ -1,0 +1,115 @@
+table 'public orders'
+	lineageTag: f45aca7b-c53d-4229-a4c9-194ab7a07412
+
+	column order_id
+		dataType: string
+		lineageTag: 5478fa44-dee6-4870-a066-fffb90d7c8a7
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: b4617192-41b7-46c1-a54a-b9f4bfcfebe7
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 488c8ff5-0ecb-40a5-83b0-e3e23b0b94c6
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_purchase_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d3fe97e4-3aa7-40c9-89ba-f07703ed511c
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+		variation Variation
+			isDefault
+			relationship: c7a6ea88-130a-4bd6-b1e3-88fdb59e8724
+			defaultHierarchy: LocalDateTable_edd690fe-00af-4d84-9771-63dde20d5f02.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_approved_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 89b7ca46-2f4f-41e9-9e32-b2103898fd17
+		summarizeBy: none
+		sourceColumn: order_approved_at
+
+		variation Variation
+			isDefault
+			relationship: 20c6f1c8-c5ea-4e6a-9ac7-6bde160a3b91
+			defaultHierarchy: LocalDateTable_aaea08d8-48d1-496b-abce-05f8c8399521.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_carrier_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3cdf118f-db42-448e-925d-69a65cf97603
+		summarizeBy: none
+		sourceColumn: order_delivered_carrier_date
+
+		variation Variation
+			isDefault
+			relationship: be5790f2-776e-4dfc-b441-dd71c4e039e4
+			defaultHierarchy: LocalDateTable_0697d09c-ca65-4e87-a3c5-6e1d607ae1b2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_customer_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bf81b50f-c9d8-49d3-9d2b-11e92fa64f65
+		summarizeBy: none
+		sourceColumn: order_delivered_customer_date
+
+		variation Variation
+			isDefault
+			relationship: 45405b5b-4f02-4a17-ad10-986eba0e2966
+			defaultHierarchy: LocalDateTable_3cbbb5f1-d5df-43f3-8d95-2c79ba0c9255.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_estimated_delivery_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 64908a0f-75e9-482f-aea5-2e68770eb28b
+		summarizeBy: none
+		sourceColumn: order_estimated_delivery_date
+
+		variation Variation
+			isDefault
+			relationship: 7abc9bf9-06a1-4ad7-99fe-911d6528c072
+			defaultHierarchy: LocalDateTable_7c0488dc-7285-49a6-be8e-fc30f8484b9e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Date-only purchase date derived from order_purchase_timestamp for Calendar table relationship.
+	column order_purchase_date = DATE(YEAR('public orders'[order_purchase_timestamp]), MONTH('public orders'[order_purchase_timestamp]), DAY('public orders'[order_purchase_timestamp]))
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: da670f02-741e-411a-87db-787d4f9bddf1
+		summarizeBy: none
+
+	partition 'public orders' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:5432", "ecommerce_analyst"),
+				  #"Navigation 1" = Source{[Schema = "public", Item = "orders"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

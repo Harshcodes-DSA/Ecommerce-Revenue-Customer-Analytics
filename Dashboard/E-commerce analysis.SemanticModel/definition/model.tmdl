@@ -1,0 +1,37 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["public category_translation","public customers","public order_items","public order_payments","public order_reviews","public orders","public products","public sellers"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table 'public category_translation'
+ref table 'public customers'
+ref table 'public order_items'
+ref table DateTableTemplate_ba9e80b8-a2c4-48ed-bf3f-1a7681bdc78c
+ref table LocalDateTable_2ecbce75-89d1-48de-8b53-5c9d10c58939
+ref table 'public order_payments'
+ref table 'public order_reviews'
+ref table LocalDateTable_e41d7d8a-a706-4d2e-bf6e-24648dbb900d
+ref table LocalDateTable_e097edbc-2d0a-4ec8-b567-db32c434289d
+ref table 'public orders'
+ref table LocalDateTable_edd690fe-00af-4d84-9771-63dde20d5f02
+ref table LocalDateTable_aaea08d8-48d1-496b-abce-05f8c8399521
+ref table LocalDateTable_0697d09c-ca65-4e87-a3c5-6e1d607ae1b2
+ref table LocalDateTable_3cbbb5f1-d5df-43f3-8d95-2c79ba0c9255
+ref table LocalDateTable_7c0488dc-7285-49a6-be8e-fc30f8484b9e
+ref table 'public products'
+ref table 'public sellers'
+ref table Calendar
+ref table 'Key Measures'
+
+ref cultureInfo en-US
+

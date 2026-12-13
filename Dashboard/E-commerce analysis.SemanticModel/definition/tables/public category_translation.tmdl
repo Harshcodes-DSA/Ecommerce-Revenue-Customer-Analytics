@@ -1,0 +1,62 @@
+table 'public category_translation'
+	lineageTag: 47d45d55-50c7-4876-8c4f-5e3331572336
+
+	column product_category_name
+		dataType: string
+		lineageTag: d5c9b4e1-9679-4718-9ab2-e7fe0e718129
+		summarizeBy: none
+		sourceColumn: product_category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category_name_english
+		dataType: string
+		lineageTag: 9b5d4c87-d4ca-490d-9569-a6d39acc1b0c
+		summarizeBy: none
+		sourceColumn: product_category_name_english
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Name' =
+			
+			VAR OriginalName =
+			    'public category_translation'[product_category_name_english]
+			
+			VAR CleanName =
+			    SUBSTITUTE(OriginalName, "_", " ")
+			
+			RETURN
+			    SWITCH(
+			        OriginalName,
+			        "health_beauty", "Health & Beauty",
+			        "watches_gifts", "Watches & Gifts",
+			        "bed_bath_table", "Bed, Bath & Table",
+			        "sports_leisure", "Sports & Leisure",
+			        "computers_accessories", "Computer Accessories",
+			        "furniture_decor", "Furniture & Decor",
+			        "housewares", "Housewares",
+			        "cool_stuff", "Cool Stuff",
+			        "auto", "Automotive",
+			        "toys", "Toys",
+			        "garden_tools", "Garden Tools",
+			        "pet_shop", "Pet Supplies",
+			        "office_furniture", "Office Furniture",
+			        UPPER(LEFT(CleanName, 1)) &
+			        MID(CleanName, 2, LEN(CleanName))
+			    )
+		lineageTag: 06aa636c-8a52-4259-b964-db9490f16131
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public category_translation' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:5432", "ecommerce_analyst"),
+				  #"Navigation 1" = Source{[Schema = "public", Item = "category_translation"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

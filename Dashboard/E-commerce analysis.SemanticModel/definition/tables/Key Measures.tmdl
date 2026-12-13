@@ -1,0 +1,234 @@
+/// Dedicated visible table housing all standardized KPI and analytics DAX measures for the E-Commerce model.
+table 'Key Measures'
+	lineageTag: 31f9240a-7fda-4caa-8eba-0925ad94814a
+
+	/// Product revenue (excluding freight) from confirmed delivered orders only. Formatted in BRL.
+	measure 'Delivered Revenue' =
+			CALCULATE(
+			    SUM('public order_items'[price]),
+			    'public orders'[order_status] = "delivered"
+			)
+		formatString: "R$ "#,##0.00
+		displayFolder: Revenue & Financials
+		lineageTag: 23a9decd-574b-48d2-b331-fe0fa73bf195
+
+	/// Total number of orders placed across all order statuses. Responds to Date, Customer, Product, and Seller filters.
+	measure 'Total Orders' =
+			CALCULATE(
+			    COUNTROWS('public orders'),
+			    CROSSFILTER('public order_items'[order_id], 'public orders'[order_id], BOTH)
+			)
+		formatString: #,##0
+		displayFolder: Orders & Fulfillment
+		lineageTag: 63fbb4eb-8e46-4596-bce2-5458656d1d96
+
+	/// Distinct count of unique human customers using customer_unique_id (not order-scoped customer_id). Responds to Date, Customer, Product, and Seller filters.
+	measure 'Total Customers' =
+			CALCULATE(
+			    DISTINCTCOUNT('public customers'[customer_unique_id]),
+			    CROSSFILTER('public order_items'[order_id], 'public orders'[order_id], BOTH)
+			)
+		formatString: #,##0
+		displayFolder: Customers & Retention
+		lineageTag: 8a53cb76-0f9d-4631-960f-137539417e6b
+
+	/// Average product revenue (excluding freight) per delivered order. Formatted in BRL.
+	measure 'Average Order Value' =
+			DIVIDE(
+			    [Delivered Revenue],
+			    CALCULATE(
+			        DISTINCTCOUNT('public order_items'[order_id]),
+			        'public orders'[order_status] = "delivered"
+			    )
+			)
+		formatString: "R$ "#,##0.00
+		displayFolder: Revenue & Financials
+		lineageTag: 95621716-2b54-4653-b88b-f8e4cd5f82d2
+
+	/// Total number of product line items sold across confirmed delivered orders.
+	measure 'Total Products Sold' =
+			CALCULATE(
+			    COUNTROWS('public order_items'),
+			    'public orders'[order_status] = "delivered"
+			)
+		formatString: #,##0
+		displayFolder: Orders & Fulfillment
+		lineageTag: 876f2ae8-f86b-45ab-95b6-eadb5994847d
+
+	/// Total freight charges billed on confirmed delivered orders. Formatted in BRL.
+	measure 'Total Freight' =
+			CALCULATE(
+			    SUM('public order_items'[freight_value]),
+			    'public orders'[order_status] = "delivered"
+			)
+		formatString: "R$ "#,##0.00
+		displayFolder: Revenue & Financials
+		lineageTag: ccba75af-7408-4265-abe7-dfcbf72c2207
+
+	/// Mean customer review score (1 to 5) across non-blank reviews. Responds to Date, Customer, Product, and Seller filters.
+	measure 'Average Review Score' =
+			CALCULATE(
+			    AVERAGE('public order_reviews'[review_score]),
+			    NOT ISBLANK('public order_reviews'[review_score]),
+			    CROSSFILTER('public order_items'[order_id], 'public orders'[order_id], BOTH)
+			)
+		formatString: 0.00
+		displayFolder: Customer Experience
+		lineageTag: d44e5341-65d1-4869-8d08-60ec3d4e255c
+
+	/// Count of orders with order_status = "delivered". Responds to Date, Customer, Product, and Seller filters.
+	measure 'Delivered Orders' =
+			CALCULATE(
+			    COUNTROWS('public orders'),
+			    'public orders'[order_status] = "delivered",
+			    CROSSFILTER('public order_items'[order_id], 'public orders'[order_id], BOTH)
+			)
+		formatString: #,##0
+		displayFolder: Orders & Fulfillment
+		lineageTag: e7929116-2e17-4adb-bb05-b4496cfda5ce
+
+	/// Count of orders with order_status = "canceled". Responds to Date, Customer, Product, and Seller filters.
+	measure 'Cancelled Orders' =
+			CALCULATE(
+			    COUNTROWS('public orders'),
+			    'public orders'[order_status] = "canceled",
+			    CROSSFILTER('public order_items'[order_id], 'public orders'[order_id], BOTH)
+			)
+		formatString: #,##0
+		displayFolder: Orders & Fulfillment
+		lineageTag: 559a5e01-7e75-4214-b99b-507cf9506a1a
+
+	/// Percentage of total orders with order_status = "canceled".
+	measure 'Cancellation Rate' =
+			DIVIDE(
+			    [Cancelled Orders],
+			    [Total Orders]
+			)
+		formatString: 0.00%
+		displayFolder: Orders & Fulfillment
+		lineageTag: fbd92b61-b68b-479d-812f-d1243715e082
+
+	/// Number of unique customers (customer_unique_id) who placed more than one order within the active filter context.
+	measure 'Repeat Customers' =
+			CALCULATE(
+			    COUNTROWS(
+			        FILTER(
+			            ADDCOLUMNS(
+			                VALUES('public customers'[customer_unique_id]),
+			                "OrderCount", CALCULATE(COUNTROWS('public orders'))
+			            ),
+			            [OrderCount] > 1
+			        )
+			    ),
+			    CROSSFILTER('public order_items'[order_id], 'public orders'[order_id], BOTH)
+			)
+		formatString: #,##0
+		displayFolder: Customers & Retention
+		lineageTag: 6d09d0f8-04e7-4f5f-88a8-061a75f6041e
+
+	/// Percentage of unique customers who placed more than one order within the active filter context.
+	measure 'Repeat Customer Rate' =
+			DIVIDE(
+			    [Repeat Customers],
+			    [Total Customers]
+			)
+		formatString: 0.00%
+		displayFolder: Customers & Retention
+		lineageTag: 64249da9-d478-461e-a454-a1c997cba263
+
+	/// Month-over-month growth rate of Delivered Revenue using Calendar[Date]. Returns BLANK when either the current or prior month has no delivered revenue.
+	measure 'Monthly Revenue Growth' =
+			VAR CurrentMonthRevenue = [Delivered Revenue]
+			VAR PreviousMonthRevenue =
+			    CALCULATE(
+			        [Delivered Revenue],
+			        DATEADD('Calendar'[Date], -1, MONTH)
+			    )
+			RETURN
+			    IF(
+			        NOT ISBLANK(CurrentMonthRevenue) && NOT ISBLANK(PreviousMonthRevenue),
+			        DIVIDE(
+			            CurrentMonthRevenue - PreviousMonthRevenue,
+			            PreviousMonthRevenue
+			        )
+			    )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Revenue & Financials
+		lineageTag: 9cfbc098-31c9-4b59-bd18-71a57db71d63
+
+	/// Average calendar days from order_purchase_date to customer delivery date for delivered orders with non-blank delivery dates.
+	measure 'Average Delivery Time' =
+			CALCULATE(
+			    AVERAGEX(
+			        FILTER(
+			            'public orders',
+			            NOT ISBLANK('public orders'[order_delivered_customer_date])
+			                && NOT ISBLANK('public orders'[order_purchase_date])
+			        ),
+			        DATEDIFF(
+			            'public orders'[order_purchase_date],
+			            TRUNC('public orders'[order_delivered_customer_date]),
+			            DAY
+			        )
+			    ),
+			    'public orders'[order_status] = "delivered",
+			    CROSSFILTER('public order_items'[order_id], 'public orders'[order_id], BOTH)
+			)
+		formatString: #,##0.0 "days"
+		displayFolder: Delivery & Logistics
+		lineageTag: 7a4ef71e-39f9-4e75-b5eb-6784d2a1329f
+
+	/// Percentage of delivered orders (with valid delivery and estimated dates) delivered on or before the estimated delivery calendar date.
+	measure 'On-Time Delivery Rate' =
+			DIVIDE(
+			    CALCULATE(
+			        COUNTROWS('public orders'),
+			        'public orders'[order_status] = "delivered",
+			        NOT ISBLANK('public orders'[order_delivered_customer_date]),
+			        NOT ISBLANK('public orders'[order_estimated_delivery_date]),
+			        TRUNC('public orders'[order_delivered_customer_date]) <= TRUNC('public orders'[order_estimated_delivery_date]),
+			        CROSSFILTER('public order_items'[order_id], 'public orders'[order_id], BOTH)
+			    ),
+			    CALCULATE(
+			        COUNTROWS('public orders'),
+			        'public orders'[order_status] = "delivered",
+			        NOT ISBLANK('public orders'[order_delivered_customer_date]),
+			        NOT ISBLANK('public orders'[order_estimated_delivery_date]),
+			        CROSSFILTER('public order_items'[order_id], 'public orders'[order_id], BOTH)
+			    )
+			)
+		formatString: 0.00%
+		displayFolder: Delivery & Logistics
+		lineageTag: e7f3a228-40d9-4c00-99f3-f5f04b562200
+
+	/// Distinct count of sellers who fulfilled at least one delivered order.
+	measure 'Active Sellers' =
+			CALCULATE(
+			    DISTINCTCOUNT('public order_items'[seller_id]),
+			    'public orders'[order_status] = "delivered"
+			)
+		formatString: #,##0
+		displayFolder: Marketplace
+		lineageTag: e1aed8c7-f2d9-483a-93d3-56efb86b0c85
+
+	/// Total payment value recorded on delivered orders. Note: payment_value is at order grain; when sliced by product or seller, shows total payment value of orders containing that product/seller. Formatted in BRL.
+	measure 'Total Payment Value' =
+			CALCULATE(
+			    SUM('public order_payments'[payment_value]),
+			    'public orders'[order_status] = "delivered",
+			    CROSSFILTER('public order_items'[order_id], 'public orders'[order_id], BOTH)
+			)
+		formatString: "R$ "#,##0.00
+		displayFolder: Revenue & Financials
+		lineageTag: fbaa2994-59fd-4086-8ee0-f5a6cb975e06
+
+	column Value
+		isHidden
+		lineageTag: 5528a0a0-6521-4d0f-8e11-c6823867b9f9
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition 'Key Measures' = calculated
+		mode: import
+		source = { BLANK() }
+
